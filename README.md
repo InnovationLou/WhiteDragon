@@ -16,9 +16,16 @@
 
 ## 开始使用
 
-1. 从 [Releases](https://github.com/InnovationLou/WhiteDragon/releases/latest) 下载 `WhiteDragon-版本号-win-x64.zip`。v1.1.0 使用项目自签名证书，Windows 可能提示未知发布者。下载后可按[验证说明](docs/RELEASE.md#验证下载文件)核对文件，无须安装证书。
-2. 解压到固定目录，双击 `WhiteDragon.exe`。发行包附带运行时，无需单独安装 .NET。首次启动时，白龙娘会在主屏幕右下角挥手。
-3. 右键角色或系统托盘图标，选择 **角色与设置…**。把包内的 `MoonBun.petpack` 拖入「我的桌宠」，试着换成月芽兔。两个角色会分别记住你设置的大小、行为和台词。
+从 [Releases](https://github.com/InnovationLou/WhiteDragon/releases/latest) 选择一个 Windows x64 版本。两种版本都自带运行时，无需单独安装 .NET。升级前请先保存正在制作的角色，并在系统托盘里退出桌宠。
+
+| 下载文件 | 使用方式 |
+| --- | --- |
+| **安装版** `WhiteDragon-版本号-win-x64-Setup.exe` | 按中文向导安装，无需管理员权限。桌面快捷方式默认勾选，开始菜单里还可以直接打开「角色与设置」。 |
+| **便携版** `WhiteDragon-版本号-win-x64.zip` | 解压到固定目录，双击 `WhiteDragon.exe`。 |
+
+当前使用项目自签名证书，Windows 可能提示未知发布者或阻止运行。请按[验证说明](docs/RELEASE.md#验证下载文件)核对文件，无须安装证书或调整系统安全设置。
+
+右键角色或系统托盘图标，选择 **角色与设置…**。把程序目录中的 `MoonBun.petpack` 拖入「我的桌宠」，试着换成月芽兔。两个角色会分别记住你设置的大小、行为和台词。
 
 | 操作 | 默认反应 |
 | --- | --- |
@@ -64,7 +71,9 @@
 
 设置文件在 `%LOCALAPPDATA%\WhiteDragon\preferences.json`，角色库在同目录的 `Pets` 文件夹。移除的角色包会移到 `Pets\Removed`。迁移电脑时，先退出程序，再复制整个数据文件夹。
 
-若想卸载，先关闭登录启动，从托盘退出，再删除解压目录。数据文件夹独立保留，需要清理时先备份个人素材。
+默认安装位置为 `%LOCALAPPDATA%\Programs\WhiteDragon`。安装版和便携版共用角色库与设置。安装时会接管原来启用的白龙娘登录启动项，新用户默认关闭。
+
+卸载安装版时，请在托盘退出桌宠，然后在 Windows「设置 → 应用」里卸载「白龙娘 WhiteDragon」。便携版可关闭登录启动、退出后删除解压目录。两种方式均保留个人数据。
 
 ## 从源码构建
 
@@ -75,7 +84,7 @@
 dotnet run --project src/WhiteDragon -c Release -- --settings
 ```
 
-`./scripts/build.ps1` 会编译解决方案、打包月芽兔并执行两套回归检查。运行 `./scripts/release.ps1` 生成自带运行时的 Windows x64 ZIP 及 SHA-256 校验文件，产物位于 `dist/`。可在 GitHub Actions 中手动运行 **Package Windows release** 下载相同结构的产物，工作流不会自动公开发布。
+`./scripts/build.ps1` 会编译解决方案、打包月芽兔并执行两套回归检查。运行 `./scripts/release.ps1` 生成 Windows x64 ZIP 及 SHA-256 校验文件。首次构建安装版先运行 `./scripts/prepare-installer.ps1` 准备 [Inno Setup](https://jrsoftware.org/inno-setup/)，再运行 `./scripts/release.ps1 -Installer`。产物位于 `dist/`。GitHub Actions 的 **Package Windows release** 用于测试构建和安装，不会自动公开发布。
 
 [项目结构](docs/ARCHITECTURE.md) · [参与开发](CONTRIBUTING.md) · [发布流程](docs/RELEASE.md) · [设计参考](docs/REFERENCES.md) · [安全报告](SECURITY.md)
 

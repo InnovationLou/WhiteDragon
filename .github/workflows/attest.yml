@@ -22,8 +22,8 @@ jobs:
           base="WhiteDragon-${TAG#v}-win-x64"
           mkdir assets
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D assets \
-            -p "$base.zip" -p "$base.sha256" -p MoonBun.petpack
-          (cd assets && sha256sum "$base.zip" MoonBun.petpack | diff - <(tr -d '\r' < "$base.sha256"))
+            -p "$base.zip" -p "$base-Setup.exe" -p "$base.sha256" -p MoonBun.petpack
+          (cd assets && sha256sum "$base.zip" MoonBun.petpack "$base-Setup.exe" | diff - <(tr -d '\r' < "$base.sha256"))
           jq -n --arg repo "$GITHUB_REPOSITORY" --arg tag "$TAG" --arg commit "$GITHUB_SHA" \
             '{repository:$repo,tag:$tag,commit:$commit}' > release.json
       # The publisher signs on Windows. This records the files distributed by

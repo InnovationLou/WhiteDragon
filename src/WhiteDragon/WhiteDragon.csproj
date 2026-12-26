@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <ApplicationIcon>Assets\WhiteDragon.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>白龙娘 WhiteDragon</Product>
     <Authors>InnovationLouke</Authors>
     <Description>可自定义的 Windows 透明桌宠</Description>

@@ -24,7 +24,16 @@ jobs:
             throw "The tag must match v$v."
           }
       - name: Test and package
-        run: ./scripts/release.ps1
+        run: |
+          ./scripts/prepare-installer.ps1
+          ./scripts/release.ps1 -Installer
+        shell: pwsh
+      - name: Test Windows installation and removal
+        env:
+          WD_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $setup = Get-ChildItem dist/WhiteDragon-*-win-x64-Setup.exe
+          ./tests/Installer.Smoke.ps1 -Setup $setup.FullName
         shell: pwsh
       - uses: actions/upload-artifact@v7
         with:
@@ -33,5 +42,6 @@ jobs:
           compression-level: 0
           path: |
             dist/WhiteDragon-*-win-x64.zip
+            dist/WhiteDragon-*-win-x64-Setup.exe
             dist/WhiteDragon-*-win-x64.sha256
             dist/MoonBun.petpack

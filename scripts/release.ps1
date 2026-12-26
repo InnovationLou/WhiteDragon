@@ -3,7 +3,8 @@ param(
     [ValidateSet('win-x64')][string]$Runtime='win-x64',
     [ValidatePattern('^[A-Fa-f0-9]{40}$')][string]$SigningThumbprint,
     [ValidatePattern('^https?://\S+$')][string]$TimestampUrl='http://timestamp.digicert.com',
-    [switch]$AllowSelfSigned
+    [switch]$AllowSelfSigned,
+    [switch]$Installer
 )
 $ErrorActionPreference='Stop'
 if (!$SigningThumbprint -and ($AllowSelfSigned -or $PSBoundParameters.ContainsKey('TimestampUrl'))) {
@@ -25,12 +26,17 @@ function Set-ReleaseSignature([string]$Path) {
     # /sha1 selects a certificate in CurrentUser\My. Both digests use SHA-256.
     & $tool sign /s My /sha1 $SigningThumbprint /fd SHA256 /tr $TimestampUrl /td SHA256 $Path
     if ($LASTEXITCODE) { throw "Signing or timestamping failed ($LASTEXITCODE)" }
+    Assert-ReleaseSignature $Path
+}
+
+function Assert-ReleaseSignature([string]$Path) {
     $signature=Get-AuthenticodeSignature -LiteralPath $Path
     $cert=$signature.SignerCertificate
     if ($cert.Thumbprint -ne $SigningThumbprint -or !$signature.TimeStamperCertificate) {
         throw 'Missing timestamp or unexpected signer.'
     }
     if ($signature.Status -eq 'Valid') {
+        $tool=Get-ReleaseSignTool
         & $tool verify /pa /all /tw $Path
         if ($LASTEXITCODE) { throw "Authenticode verification failed ($LASTEXITCODE)" }
         return
@@ -82,8 +88,16 @@ try {
     $output=Join-Path $root "dist/$base.zip"
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     [IO.Compression.ZipFile]::CreateFromDirectory($files,(Join-Path $staging "$base.zip"))
+    $artifacts=@($output,'dist/MoonBun.petpack')
+    if ($Installer) {
+        . "$PSScriptRoot/installer.ps1"
+        New-WhiteDragonInstaller $staging $version
+        $installerFile="$base-Setup.exe"
+        Copy-Item -LiteralPath (Join-Path $staging $installerFile) -Destination "dist/$installerFile" -Force
+        $artifacts+="dist/$installerFile"
+    }
     Copy-Item -LiteralPath (Join-Path $staging "$base.zip") -Destination $output -Force
-    $lines=foreach($file in @($output,'dist/MoonBun.petpack')) {
+    $lines=foreach($file in $artifacts) {
         $sha=(Get-FileHash -Algorithm SHA256 -LiteralPath $file).Hash.ToLowerInvariant()
         "$sha  $([IO.Path]::GetFileName($file))"
     }
