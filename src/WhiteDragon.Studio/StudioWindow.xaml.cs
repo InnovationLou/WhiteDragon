@@ -13,7 +13,7 @@ namespace WhiteDragon.Studio;
 public partial class StudioWindow : Window
 {
     private readonly IStudio host;
-    private readonly DispatcherTimer frames = new() { Interval = TimeSpan.FromMilliseconds(90) };
+    private readonly DispatcherTimer frames = new() { Interval = TimeSpan.FromMilliseconds(16) };
     private readonly DispatcherTimer notifications = new() { Interval = TimeSpan.FromSeconds(2.7) };
     private readonly Stopwatch clock = Stopwatch.StartNew();
     private readonly RadioButton[] navigation;

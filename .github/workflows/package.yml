@@ -19,7 +19,7 @@ jobs:
       - name: Verify version
         shell: pwsh
         run: |
-          $v = ([xml](Get-Content src/WhiteDragon/WhiteDragon.csproj -Raw)).Project.PropertyGroup[0].Version
+          $v = ([xml](Get-Content src/WhiteDragon/WhiteDragon.csproj -Raw -Encoding UTF8)).SelectSingleNode('/Project/PropertyGroup/Version').InnerText
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$v") {
             throw "The tag must match v$v."
           }

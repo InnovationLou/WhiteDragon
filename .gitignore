@@ -10,6 +10,9 @@
 *.log
 *.tmp
 *.pfx
+*.p12
+*.key
+*.pem
 *.snk
 *.local
 .env*

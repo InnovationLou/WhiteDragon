@@ -164,7 +164,7 @@ internal sealed partial class DesktopPet
         };
         m.Closed += delegate
         {
-            nextDraw = 0;
+            motion.Reset();
             waitFollow = Now + .52;
         };
         return m;

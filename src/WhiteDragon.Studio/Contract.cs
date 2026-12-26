@@ -28,7 +28,8 @@ public sealed class PetOptions
         get; set;
     } // 0 stay, 1 chase cursor, 2 wander
     public int Speed { get; set; } = 100; // 25..200 %
-    public int Fps { get; set; } = 40; // 15..60
+    public const int MinFps = 15, MaxFps = 120;
+    public int Fps { get; set; } = 90;
     public bool Pinned { get; set; } = true;
     public bool ClickThrough
     {
@@ -98,7 +99,7 @@ public interface IStudio
     void Export(string id, string path); // .petpack
     void TestAction(string action); // pat, love, jump, wave, bow, think
     void TestBubble(string text);
-    ImageSource Preview(string action, double seconds); // current pet only, use ~10fps, host caches frames
+    ImageSource Preview(string action, double seconds); // The host caches source frames.
     void Home();
     void OpenLibraryFolder();
     void ToggleVisible();

@@ -6,7 +6,6 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 using System.Threading;
-using Timer = System.Windows.Forms.Timer;
 using WhiteDragon.Studio;
 using WhiteDragon.Packs;
 
@@ -30,7 +29,9 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
     bool roaming;
     void Sound(string id) => audio.Play(id, opt.Volume);
     readonly EventWaitHandle reopen;
-    readonly Timer timer = new Timer();
+    readonly FrameClock timer;
+    readonly PetMotion motion = new();
+    readonly Gaze gaze = new();
     readonly Stopwatch watch = Stopwatch.StartNew();
     readonly Random random = new Random();
     readonly Icon appIcon;
@@ -39,11 +40,11 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
     Point feet, downMouse, downFeet, oldMouse;
     bool pressed, dragging, doubleTap;
     double visualHeight, visualLift;
-    double pressAt, lastMove = -10, lastTick, blinkAt = 2.6, nextIdle = 15, nextDraw, hoverRest;
+    double pressAt, lastMove = -10, lastTick, blinkAt = 2.6, nextIdle = 15, hoverRest;
     int side = 1, heading = 1;
     string state = "idle", downAction = "pat";
     double poseScale = 1;
-    double stateAt, until, cue1, cue2, gazeX, gazeY, lastPatAt = -10, hoverPath, runAt;
+    double stateAt, until, cue1, cue2, lastPatAt = -10, hoverPath, runAt;
     bool running, autoPose;
     double nextClamp = 2, waitFollow;
     bool isReady;
@@ -78,11 +79,7 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
             if (e.Button == MouseButtons.Left)
                 ToggleVisible();
         };
-        timer.Tick += delegate
-        {
-            TickFrame();
-        };
-        timer.Interval = 22;
+        timer = new FrameClock(this, TickFrame);
         oldMouse = Cursor.Position;
     }
     protected override void OnShown(EventArgs e)
@@ -103,7 +100,6 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         if (library.StartupWarning != null)
             Notice(library.StartupWarning);
         Act("wave", false);
-        TickFrame();
         timer.Start();
     }
     void DockHome()
@@ -128,7 +124,7 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         state = name;
         stateAt = now;
         roaming = running = autoPose = false;
-        nextDraw = 0;
+        motion.Reset();
         cue1 = cue2 = 0;
         double natural = (name == "pat" ? 1.8 : name == "love" ? 2.30 : name == "jump" ? 1.55 : name == "think" ? 2.55 : name == "bow" ? 1.25 : name == "idle" ? 0 : 1.5);
         double duration = natural;
@@ -202,7 +198,7 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         UpdateSpeech();
         if (hidden || suppressed)
         {
-            SetPeriod(240);
+            timer.Period = .240;
             return;
         }
         double now = Now, dt = Math.Max(.001, Math.Min(.09, now - lastTick));
@@ -212,19 +208,23 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         {
             oldMouse = mouse;
             lastMove = now;
-            SetPeriod(70);
+            timer.Period = .070;
             return;
         }
         if (now > nextClamp)
         {
-            if (!dragging)
+            if (!dragging && !running)
                 Constrain(Screen.FromPoint(feet).WorkingArea);
             nextClamp = now + 2;
         }
         double dx = mouse.X - oldMouse.X, dy = mouse.Y - oldMouse.Y;
         oldMouse = mouse;
         if (dx != 0 || dy != 0)
+        {
+            if (!running && now - lastMove > .3)
+                dt = Math.Min(dt, 1d / opt.Fps);
             lastMove = now;
+        }
         if (pressed)
             UpdateDrag(mouse);
         if (!mute)
@@ -246,7 +246,6 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         {
             state = "idle";
             stateAt = now;
-            nextDraw = 0;
         }
         if (autoPose && now - lastMove < .08)
             Act("idle", false);
@@ -261,7 +260,6 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         bool blink = now >= blinkAt;
         double relX = (mouse.X - feet.X) / (double)pixels;
         double relY = (mouse.Y - feet.Y + visualLift) / Math.Max(1, visualHeight) + .62;
-        double dist = Math.Sqrt(relX * relX + relY * relY);
         if (opt.HoverPat && !opt.ClickThrough && !pressed && state == "idle" && !running && Math.Abs(relX) < .245 && relY < .025 && relY > -.33 && now - lastPatAt > 2.1)
         {
             if (now - hoverRest > .35)
@@ -279,59 +277,31 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         bool moving = !pressed && state == "idle" && now > waitFollow &&
             (follow && Follow(mouse, now, dt) || opt.Movement == 2 && Wander(now, dt));
         if (!moving)
-            running = false;
-        double a = 1 - Math.Exp(-dt * 18);
-        double m = opt.TrackCursor && dist > .16 && now - lastMove < 4.2 ? 1 / Math.Max(.5, dist) : 0;
-        gazeX += (relX * m - gazeX) * a;
-        gazeY += (relY * m - gazeY) * a;
-        if (now - lastMove >= 4.2)
         {
-            gazeX = gazeY = 0;
+            running = false;
+            motion.Reset();
         }
+        gaze.Update(relX, relY, opt.TrackCursor && now - lastMove < 4.2, dt);
         string mode = dragging ? "drag" : running ? "run" : state;
         double d = now - (running ? runAt : stateAt);
-        bool quick = mode != "idle" || blink || pressed || (opt.TrackCursor && now - lastMove < .23);
-        int ms = 1000 / opt.Fps;
-        SetPeriod(quick ? ms : !library.IsDefault && library.Active.Count("idle") > 1 ?
-            Math.Max(ms, Math.Min(70, (int)(1000 / library.Active.Fps("idle")))) : now - lastMove < 4.5 ? Math.Max(ms, 37) : 68);
-        if (!quick && now < nextDraw)
-            return;
-        nextDraw = now + (quick || !library.IsDefault ? 0 : .073);
+        bool quick = mode != "idle" || blink || pressed || gaze.Turning || (opt.TrackCursor && now - lastMove < .25)
+            || (bubbleEnd > 0 && (now - bubbleStart < .2 || bubbleEnd - now < .32));
+        double idleRate = !library.IsDefault && library.Active.Count("idle") > 1 ? library.Active.Fps("idle") : 0;
+        timer.Period = 1.0 / FrameClock.Rate(opt.Fps, quick, idleRate);
         int mirror = opt.Mirror ? -1 : 1;
         double poseTime = mode == state ? d * poseScale : d;
-        Pose p = Pose.Pick(mode, poseTime, now, (running ? heading : side) * mirror, gazeX * mirror, gazeY, blink, now - blinkAt);
+        Pose p = Pose.Pick(mode, poseTime, now, (running ? heading : side) * mirror, gaze.X * mirror, gaze.Y,
+            blink, now - blinkAt, (gaze.Direction * mirror) & 15);
         DrawFrame(p, mode, poseTime, running ? heading : side, d);
-    }
-    void SetPeriod(int ms)
-    {
-        if (timer.Interval != ms)
-            timer.Interval = ms;
     }
     bool Follow(Point mouse, double now, double dt)
     {
-        double vx = mouse.X - feet.X, vy = mouse.Y - (feet.Y - .55 * pixels);
-        double len = Math.Sqrt(vx * vx + vy * vy);
-        double gap = pixels * .81;
-        if (len < gap + (running ? 3 : pixels * .24) || now - lastMove > 5)
-            return false;
-        Rectangle zone = Screen.FromPoint(mouse).WorkingArea;
-        double speed = opt.Speed * .01 * Math.Max(2.48 * pixels, Math.Min(len * 2.7, 1540));
-        double stride = Math.Min(speed * dt, len - gap);
-        Point prev = feet;
-        feet.Offset((int)Math.Round(stride * vx / len), (int)Math.Round(stride * vy / len));
-        if (!zone.Contains(prev) && !zone.Contains(feet))
-        {
-            feet = new Point(mouse.X + (vx > 0 ? -1 : 1) * (int)(1.6 * pixels), mouse.Y + (int)(.55 * pixels));
-        }
-        Constrain(zone);
-        if (feet == prev)
+        if ((!running && now - lastMove > 5) ||
+            !motion.Follow(ref feet, mouse, Screen.FromPoint(mouse).WorkingArea, pixels, opt.Speed, dt, ref heading))
             return false;
         if (!running)
             runAt = now;
-        running = true;
-        if (Math.Abs(vx) > 5)
-            heading = vx > 0 ? 1 : -1;
-        return true;
+        return running = true;
     }
     bool Wander(double now, double dt)
     {
@@ -348,10 +318,7 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
             runAt = now;
             roaming = true;
         }
-        int distance = roamDest - feet.X;
-        int stride = Math.Max(1, (int)(pixels * 1.35 * dt * opt.Speed / 100));
-        feet.X += Math.Clamp(distance, -stride, stride);
-        if (Math.Abs(distance) <= stride)
+        if (!motion.Wander(ref feet, roamDest, pixels, opt.Speed, dt))
         {
             roaming = false;
             roamAfter = now + 3 + random.NextDouble() * 6;
@@ -413,7 +380,6 @@ internal sealed partial class DesktopPet : AlphaWindow, IStudio
         {
             feet = new Point(downFeet.X + x, downFeet.Y + y);
             Constrain(Screen.FromPoint(mouse).WorkingArea);
-            nextDraw = 0;
         }
     }
     protected override void OnMouseDown(MouseEventArgs e)

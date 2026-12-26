@@ -27,6 +27,7 @@ internal static class Program
         try
         {
             CheckPreferences(sandbox.FullName);
+            MotionChecks.Run(Check);
             CheckLibrary(sandbox.FullName);
             CheckSoundResources();
             Console.WriteLine($"PASS: {checks} application checks");
@@ -63,6 +64,8 @@ internal static class Program
     {
         var defaults = Preferences.Load(folder);
         Check(defaults.Active == Preferences.DefaultId && defaults.Profiles.Count == 0, "new user defaults");
+        Check(new PetOptions().Fps == 90, "fresh profiles use 90 FPS");
+        Check(Preferences.Normalize(new PetOptions { Fps = 120 }).Fps == 120, "high refresh rate allowed");
         var bad = new PetOptions
         {
             Size = int.MinValue,
@@ -98,7 +101,7 @@ internal static class Program
             IdleSeconds = 500,
             Movement = 3,
             Speed = 300,
-            Fps = 90,
+            Fps = 300,
             HeadAction = "think",
             BodyAction = "wave",
             DoubleAction = "bow",
@@ -108,7 +111,7 @@ internal static class Program
             IdleLines = "你好～\n再见！",
             ReminderText = "喝水啦"
         });
-        Check(high is { Size: 480, Opacity: 100, Volume: 100, IdleSeconds: 180, Movement: 2, Speed: 200, Fps: 60 },
+        Check(high is { Size: 480, Opacity: 100, Volume: 100, IdleSeconds: 180, Movement: 2, Speed: 200, Fps: 120 },
             "upper bounds");
         Check(high is { HeadAction: "think", BodyAction: "wave", DoubleAction: "bow" }, "custom actions preserved");
 

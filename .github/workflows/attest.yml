@@ -1,0 +1,36 @@
+name: Attest release assets
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify the public files against the release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          base="WhiteDragon-${TAG#v}-win-x64"
+          mkdir assets
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D assets \
+            -p "$base.zip" -p "$base.sha256" -p MoonBun.petpack
+          (cd assets && sha256sum "$base.zip" MoonBun.petpack | diff - <(tr -d '\r' < "$base.sha256"))
+          jq -n --arg repo "$GITHUB_REPOSITORY" --arg tag "$TAG" --arg commit "$GITHUB_SHA" \
+            '{repository:$repo,tag:$tag,commit:$commit}' > release.json
+      # The publisher signs on Windows. This records the files distributed by
+      # the release, without claiming the runner built the executable.
+      - name: Sign a statement identifying the published release files
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
+        with:
+          subject-path: 'assets/*'
+          predicate-type: https://github.com/${{ github.repository }}/release/v1
+          predicate-path: release.json

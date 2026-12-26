@@ -34,7 +34,7 @@ internal sealed class Preferences
         p.IdleSeconds = Math.Clamp(p.IdleSeconds, 5, 180);
         p.Movement = Math.Clamp(p.Movement, 0, 2);
         p.Speed = Math.Clamp(p.Speed, 25, 200);
-        p.Fps = Math.Clamp(p.Fps, 15, 60);
+        p.Fps = Math.Clamp(p.Fps, PetOptions.MinFps, PetOptions.MaxFps);
         p.RestMinutes = Math.Clamp(p.RestMinutes, 5, 180);
         static string Text(string? value, int max = 54)
         {

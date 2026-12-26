@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 
 namespace WhiteDragon;
 
-// Stage coordinates are relative to Dot's feet. The caller supplies the DPI scale.
+// Stage coordinates are relative to the pet's feet. The caller supplies the DPI scale.
 internal static class Effects
 {
     const double Tau = Math.PI * 2;

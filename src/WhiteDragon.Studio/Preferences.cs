@@ -58,7 +58,8 @@ public partial class StudioWindow
             Toggle(desktop, "锁定位置", options.Locked, (o, v) => o.Locked = v, "防止意外拖动桌宠");
             Toggle(desktop, "鼠标穿透", options.ClickThrough, (o, v) => o.ClickThrough = v, "所有点击都会传到下方窗口。可以从系统托盘关闭此选项。");
             Toggle(desktop, "全屏时隐藏", options.HideFullscreen, (o, v) => o.HideFullscreen = v);
-            Range(desktop, "动画帧率上限", options.Fps, 15, 60, " FPS", (o, v) => o.Fps = v);
+            Range(desktop, "动画帧率上限", options.Fps, PetOptions.MinFps, PetOptions.MaxFps, " FPS", (o, v) => o.Fps = v,
+                "互动时提高刷新率，静止和隐藏时自动降频");
             Row(desktop, "找回桌宠", "将桌宠移回主屏幕", ButtonFor("回到右下角", host.Home));
             var system = Group("所有角色共用");
             Toggle(system, "开机启动", options.AutoStart, (o, v) => o.AutoStart = v, "登录 Windows 后自动启动");
@@ -119,7 +120,7 @@ public partial class StudioWindow
         Row(group, name, help, check);
     }
 
-    private void Range(StackPanel group, string name, int value, int min, int max, string unit, Action<PetOptions, int> setter)
+    private void Range(StackPanel group, string name, int value, int min, int max, string unit, Action<PetOptions, int> setter, string? help = null)
     {
         var controls = Horizontal();
         var slider = new Slider
@@ -145,7 +146,7 @@ public partial class StudioWindow
         };
         controls.Children.Add(slider);
         controls.Children.Add(readout);
-        Row(group, name, null, controls);
+        Row(group, name, help, controls);
     }
 
     private static ComboBox Choice(string[] labels, int initial, Action<int> update)

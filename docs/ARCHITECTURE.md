@@ -17,6 +17,12 @@
 3. [Layer.cs](../src/WhiteDragon/Layer.cs) 用带预乘透明度的 32 位位图和 `UpdateLayeredWindow` 提交画面。角色和特效使用独立窗口，特效层忽略鼠标输入，避免飘过的爱心挡住桌面控件。
 4. [Audio.cs](../src/WhiteDragon/Audio.cs) 从嵌入的 WAV 资源读取采样，按应用音量播放。静音和音量设置不修改系统混音器。
 
+### 动画时序
+
+[FrameClock](../src/WhiteDragon/FrameClock.cs) 使用 Windows 单次等待计时器，按目标时间调度下一帧。计时在线程池等待，绘制仍在 UI 线程完成。慢帧会跳过错过的刷新机会，避免连续补画。选择 15–120 FPS 的上限只影响刷新频率。角色包按自己的帧率和实际经过的时间选帧。
+
+[PetMotion](../src/WhiteDragon/PetMotion.cs) 保留小数位置和二维速度，在靠近鼠标时减速，只有提交窗口位置时才取整。[Gaze](../src/WhiteDragon/Gaze.cs) 沿最短方向转头，在两个观察方向的交界处留出缓冲，避免手部轻微抖动造成反复切换。普通待机限制为 24 FPS 或用户指定的更低上限，较快的自定义待机动画可按需提高刷新频率。隐藏时只保留约 240 毫秒一次的状态检查。
+
 ## 从素材到角色
 
 内置角色随程序嵌入。自定义角色可以从图片、网格或角色包导入。[图片解码器](../src/WhiteDragon.Packs/DecodedImage.cs)检查尺寸和帧数，[归档读写器](../src/WhiteDragon.Packs/PetPack.Archive.cs)校验清单、条目路径和资源大小。角色包在内存中解析。

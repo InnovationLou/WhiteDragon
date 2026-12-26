@@ -86,6 +86,7 @@ internal sealed partial class DesktopPet
         Constrain(Screen.FromPoint(feet).WorkingArea);
         if (changedMotion)
         {
+            motion.Reset();
             running = roaming = false;
             waitFollow = Now + .35;
             roamAfter = Now + .5;
@@ -104,7 +105,7 @@ internal sealed partial class DesktopPet
             cue1 = cue2 = 0;
             audio.Stop();
         }
-        nextDraw = checkScreen = 0;
+        checkScreen = 0;
     }
     public void Apply(PetOptions options)
     {
@@ -206,7 +207,7 @@ internal sealed partial class DesktopPet
             bubbleEnd = 0;
             Hide();
             audio.Stop();
-            SetPeriod(240);
+            timer.Period = .240;
         }
         else
             Wake();
@@ -222,7 +223,7 @@ internal sealed partial class DesktopPet
         if (!pinned)
             BringToFront();
         Act("wave", false);
-        SetPeriod(18);
+        timer.Period = 1d / opt.Fps;
     }
     void Notice(string message) => tray.ShowBalloonTip(4000, AppName, message, ToolTipIcon.Info);
     protected override void WndProc(ref Message m)

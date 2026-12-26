@@ -8,11 +8,7 @@ namespace WhiteDragon;
 
 internal static class Program
 {
-#if PERSONAL
-    public const string Title = "ChatGPT 白龙娘";
-#else
     public const string Title = "白龙娘 WhiteDragon";
-#endif
     [STAThread]
     private static void Main(string[] args)
     {

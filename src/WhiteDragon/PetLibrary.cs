@@ -26,7 +26,7 @@ internal sealed class PetLibrary : IDisposable
     {
         get; private set;
     }
-    public string Name => DisplayName(Id, Active);
+    public string Name => Active.Name;
     public bool IsDefault => Id == Preferences.DefaultId;
     public string? StartupWarning
     {
@@ -83,14 +83,6 @@ internal sealed class PetLibrary : IDisposable
         items.Add(Id, Entry(Id, Active));
     }
 
-    static string DisplayName(string id, PetPack pack)
-    {
-#if PERSONAL
-        if(id==Preferences.DefaultId)return Program.Title;
-#endif
-        return pack.Name;
-    }
-
     internal static bool IsImportError(Exception e) =>
         e is IOException or InvalidDataException or ArgumentException or UnauthorizedAccessException
             or System.Text.Json.JsonException or NotSupportedException or System.Runtime.InteropServices.ExternalException;
@@ -132,7 +124,7 @@ internal sealed class PetLibrary : IDisposable
         return items.Values.OrderByDescending(x => x.IsBuiltIn).ThenBy(x => x.Name).ToArray();
     }
     static PetEntry Entry(string id, PetPack pack) =>
-        new(id, DisplayName(id, pack), pack.Author, pack.Description, id == Preferences.DefaultId, Convert(pack.Frame("idle", 0), 138));
+        new(id, pack.Name, pack.Author, pack.Description, id == Preferences.DefaultId, Convert(pack.Frame("idle", 0), 138));
 
     static BitmapSource Convert(Bitmap b, int maxSide)
     {

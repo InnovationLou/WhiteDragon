@@ -6,7 +6,7 @@ using WhiteDragon.Packs;
 using System.Linq;
 namespace WhiteDragon;
 
-// Coordinates are in units of 1/616 of Dot's standing height, the same origin
+// Coordinates are in units of 1/616 of the pet's standing height, the same origin
 // for every frame even when the cell has different dimensions or a lifted pose.
 internal struct Pose
 {
@@ -26,7 +26,7 @@ internal struct Pose
         t = Math.Min(1, Math.Max(0, t));
         return t * t * (3 - 2 * t);
     }
-    internal static Pose Pick(string state, double d, double time, int side, double gx, double gy, bool blink, double blinkAge)
+    internal static Pose Pick(string state, double d, double time, int side, double gx, double gy, bool blink, double blinkAge, int? direction = null)
     {
         Pose p = new Pose { Row = 24, Col = 0, H = 616 + 4.3 * Wave(time * .92), W = 1, Tilt = .36 * Wave(time * .75) };
         switch (state)
@@ -127,7 +127,7 @@ internal struct Pose
                 else if (gx * gx + gy * gy > .018)
                 {
                     // 16 directions in the two original gaze strips, clockwise from above.
-                    int i = ((int)Math.Round(Math.Atan2(gx, -gy) * 8 / Math.PI) + 16) % 16;
+                    int i = direction ?? ((int)Math.Round(Math.Atan2(gx, -gy) * 8 / Math.PI) + 16) % 16;
                     if (i % 4 == 0)
                     {
                         p.Row = 34;
