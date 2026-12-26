@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>Assets\WhiteDragon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>白龙娘 WhiteDragon</Product>
+    <Authors>InnovationLouke</Authors>
+    <Description>可自定义的 Windows 透明桌宠</Description>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(PersonalBuild)'=='true'">
+    <DefineConstants>$(DefineConstants);PERSONAL</DefineConstants>
+    <Product>ChatGPT 白龙娘</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WhiteDragon.Studio\WhiteDragon.Studio.csproj" />
+    <ProjectReference Include="..\WhiteDragon.Packs\WhiteDragon.Packs.csproj" />
+    <EmbeddedResource Include="Assets/WhiteDragon.petpack" LogicalName="WhiteDragon.petpack" />
+    <EmbeddedResource Include="Assets/Sounds/*.wav" LogicalName="Sound.%(Filename)" />
+    <InternalsVisibleTo Include="WhiteDragon.Tests" />
+  </ItemGroup>
+</Project>

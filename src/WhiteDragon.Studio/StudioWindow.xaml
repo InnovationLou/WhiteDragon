@@ -1,0 +1,136 @@
+<Window x:Class="WhiteDragon.Studio.StudioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="白龙娘" Width="975" Height="700" MinWidth="850" MinHeight="600"
+        WindowStartupLocation="CenterScreen" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" TextOptions.TextFormattingMode="Display"
+        Foreground="#282441" Background="#FBFAFE" AllowDrop="True"
+        DragOver="DragOverWindow" Drop="Dropped" StateChanged="WindowChanged">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="37" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="9" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/WhiteDragon.Studio;component/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="190"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Border Background="#F2EFFA" BorderBrush="#E7E2F2" BorderThickness="0,0,1,0">
+            <Grid Margin="14,25,14,20">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="4,0,0,39">
+                    <Grid Width="43" Height="43">
+                        <Ellipse Fill="#E2D9FB"/>
+                        <Image x:Name="Logo" RenderOptions.BitmapScalingMode="HighQuality" Stretch="UniformToFill"
+                               VerticalAlignment="Top" Width="43" Height="62">
+                            <Image.Clip><EllipseGeometry Center="21.5,21.5" RadiusX="21" RadiusY="21"/></Image.Clip>
+                        </Image>
+                    </Grid>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock x:Name="Brand" FontSize="16" FontWeight="Bold" Text="白龙娘"/>
+                        <TextBlock x:Name="BrandSub" FontSize="12" Foreground="#7752BE" FontWeight="SemiBold" Text="WhiteDragon"/>
+                    </StackPanel>
+                </StackPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+                <StackPanel x:Name="Navigation" VerticalAlignment="Top">
+                    <RadioButton x:Name="LibraryNav" Content="我的桌宠" Style="{StaticResource Nav}"
+                                 Tag="M3 5H8V11H3Z M3 15H8V21H3Z M12 5H18V11H12Z M12 15H18V21H12Z"/>
+                    <RadioButton Content="制作桌宠" Style="{StaticResource Nav}"
+                                 Tag="M2 19L13 8 16 11 5 22Z M13 5V1 M11 3H15 M20 12V17 M17.5 14.5H22.5 M19 2V7 M16.5 4.5H21.5 M10 11L13 14"/>
+                    <Border Height="1" Background="#E3DEEF" Margin="11,15,11,20"/>
+                    <RadioButton Content="外观与声音" Style="{StaticResource Nav}"
+                                 Tag="M12 2C6 2 2 6 2 12 2 18 6 22 12 22 18 22 10 15 16 15 20 15 22 14 22 10 22 5 17 2 12 2Z M7 11A1 1 0 1 1 7 9 1 1 0 1 1 7 11 M12 8A1 1 0 1 1 12 6 1 1 0 1 1 12 8 M17 11A1 1 0 1 1 17 9 1 1 0 1 1 17 11"/>
+                    <RadioButton Content="行为与互动" Style="{StaticResource Nav}"
+                                 Tag="M12 21C11 20 2 14 2 8 2 2 9 1 12 6 15 1 22 2 22 8 22 14 13 20 12 21Z"/>
+                    <RadioButton Content="气泡与提醒" Style="{StaticResource Nav}"
+                                 Tag="M6 3H18Q22 3 22 7V13Q22 17 18 17H11L5 22V17Q2 17 2 13V7Q2 3 6 3Z M7 8H17 M7 12H13"/>
+                    <RadioButton Content="桌面与快捷键" Style="{StaticResource Nav}"
+                                 Tag="M2 5Q2 3 4 3H20Q22 3 22 5V15Q22 17 20 17H4Q2 17 2 15Z M12 17V21 M7 21H17"/>
+                </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Row="2" Background="#C9FFFFFF" BorderThickness="1" BorderBrush="#E7E2F3" Padding="11,12" CornerRadius="13">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,8">
+                            <Ellipse x:Name="VisibilityIndicator" Height="8" Width="8" Margin="2,1,9,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="VisibilityLabel" FontSize="12" Foreground="#615777"/>
+                        </DockPanel>
+                        <Button x:Name="VisibilityButton" Click="TogglePet" Background="#FAF9FF" Foreground="#51348F" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions><RowDefinition Height="37"/><RowDefinition Height="70"/><RowDefinition/></Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        WindowChrome.IsHitTestVisibleInChrome="True" Margin="0,2,3,0">
+                <Button Style="{StaticResource Caption}" AutomationProperties.Name="最小化" ToolTip="最小化" Content="&#xE921;" Click="MinimizeStudio"/>
+                <Button Style="{StaticResource Caption}" AutomationProperties.Name="最大化或还原" x:Name="MaxButton" Content="&#xE922;" Click="MaximizeStudio"/>
+                <Button Style="{StaticResource Caption}" AutomationProperties.Name="关闭" ToolTip="关闭设置" Content="&#xE8BB;" Click="CloseStudio"/>
+            </StackPanel>
+            <DockPanel Grid.Row="1" MaxWidth="984" Margin="28,0,28,17" LastChildFill="True">
+                <Button x:Name="HeaderButton" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+                <TextBlock x:Name="PageTitle" FontSize="25" FontWeight="Bold" VerticalAlignment="Center"/>
+            </DockPanel>
+            <ScrollViewer x:Name="ContentScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly">
+                <StackPanel MaxWidth="984" Margin="28,0,28,20">
+                    <Border x:Name="Scene" Height="238" CornerRadius="19" ClipToBounds="True">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0.06,1" EndPoint="0.86,0.05">
+                                <GradientStop Offset="0" Color="#6450AB"/>
+                                <GradientStop Offset="0.38" Color="#453483"/>
+                                <GradientStop Offset="1" Color="#231948"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="0.39*"/><ColumnDefinition Width=".61*"/></Grid.ColumnDefinitions>
+                            <Viewbox Grid.ColumnSpan="2" Stretch="Fill" IsHitTestVisible="False">
+                                <Canvas Width="720" Height="238">
+                                    <Ellipse Width="300" Height="232" Canvas.Left="0" Canvas.Top="4">
+                                        <Ellipse.Fill><RadialGradientBrush>
+                                            <GradientStop Offset="0" Color="#D7C5AAFF"/>
+                                            <GradientStop Offset=".65" Color="#509771E3"/>
+                                            <GradientStop Offset="1" Color="#009771E3"/>
+                                        </RadialGradientBrush></Ellipse.Fill>
+                                    </Ellipse>
+                                    <Path Data="M2 206Q42 178 103 184C191 161 265 227 342 200C405 175 460 236 538 210Q643 171 718 221L718 226Q715 237 699 237L16 237Q3 236 2 223Z" Fill="#14C0B2F1"/>
+                                    <Path Data="M35 118C37 36 102 9 161 13C222 18 260 61 254 129 M36 131L37 138 M252 141L251 146" Stroke="#41F5D6FF" StrokeThickness="1"/>
+                                    <Path Data="M37 205C47 176 255 176 253 205C252 231 34 235 37 205Z M57 204C60 185 232 182 233 205C234 221 54 225 57 204Z" Stroke="#86CAB5FD" StrokeThickness="1.1"/>
+                                    <Path Data="M56 39C42 43 44 65 64 63C40 78 26 42 56 39Z" Fill="#FFE5A3"/>
+                                    <Path Data="M85 43L89 55 98 57 89 60 85 71 82 60 72 57 82 55Z M216 103L220 115 230 118 220 121 216 133 212 121 202 118 212 115Z M664 45L667 54 674 56 667 59 664 67 662 59 653 56 662 54Z M659 178L662 186 669 188 662 190 659 198 656 190 649 188 656 186Z" Fill="#FFEBA8"/>
+                                    <Path Data="M52 144L54 152 61 154 54 156 52 164 50 156 43 154 50 152Z M248 54L251 61 258 63 251 66 248 73 246 66 239 63 246 61Z M626 67L628 73 634 75 628 77 626 83 624 77 618 75 624 73Z M695 141L697 147 703 149 697 151 695 157 693 151 687 149 693 147Z" Fill="#C6BAFF"/>
+                                    <Path Data="M19 84h.3M35 95h.3M48 100h.3M231 40h.3M259 169h.3M82 196h.3M205 180h.3M287 24h.3M577 38h.3M595 81h.3M635 151h.3M685 92h.3M699 26h.3M647 209h.3M423 209h.3M503 20h.3" Stroke="#8CFFF1D4" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    <Path Data="M576 38L595 81 626 75 664 56 686 92" Stroke="#30E9D8FF"/>
+                                </Canvas>
+                            </Viewbox>
+                            <Ellipse Width="117" Height="17" VerticalAlignment="Bottom" Margin="0,0,0,25">
+                                <Ellipse.Fill><RadialGradientBrush><GradientStop Offset="0" Color="#9347337D"/><GradientStop Offset="1" Color="#0047337D"/></RadialGradientBrush></Ellipse.Fill>
+                            </Ellipse>
+                            <Image x:Name="Preview" Height="188" Margin="9,16,9,33" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,17,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="7" Height="7" Fill="#92E9D9" Margin="0,1,7,0"/>
+                                    <TextBlock Text="当前桌宠" FontSize="12" Foreground="#E4D7FF"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ActiveName" Margin="0,6,0,5" FontSize="25" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="ActiveDetails" Foreground="#DACFF1" TextWrapping="Wrap" LineHeight="21" MaxHeight="42" TextTrimming="CharacterEllipsis" Margin="0,0,15,17"/>
+                                <WrapPanel x:Name="ActionBar"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <StackPanel x:Name="Panel"/>
+                </StackPanel>
+            </ScrollViewer>
+            <Border Grid.RowSpan="3" x:Name="Toast" Background="#F533285B" Padding="20,11" Margin="16,0,16,20"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" CornerRadius="12" IsHitTestVisible="False" Visibility="Collapsed">
+                <TextBlock x:Name="ToastText" Foreground="White" TextWrapping="Wrap"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

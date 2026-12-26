@@ -1,0 +1,21 @@
+# Build products and local settings
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.log
+*.tmp
+*.pfx
+*.snk
+*.local
+.env*
+/work/
+/outputs/
+/dist/
+/artifacts/
+Thumbs.db
+.DS_Store

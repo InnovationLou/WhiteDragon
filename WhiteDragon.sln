@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{E4E4F374-CE57-4F75-8069-D26C0EDC64A1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhiteDragon", "src\WhiteDragon\WhiteDragon.csproj", "{A1E0906A-0C18-48CD-887C-64C2984738B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhiteDragon.Studio", "src\WhiteDragon.Studio\WhiteDragon.Studio.csproj", "{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhiteDragon.Packs", "src\WhiteDragon.Packs\WhiteDragon.Packs.csproj", "{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5D8D64AF-C269-4C12-880A-4D5D5C911DFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhiteDragon.Packs.Tests", "tests\WhiteDragon.Packs.Tests\WhiteDragon.Packs.Tests.csproj", "{1AE60B0B-851B-47DF-BECF-CB90D613FF7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WhiteDragon.Tests", "tests\WhiteDragon.Tests\WhiteDragon.Tests.csproj", "{F9024FFD-475D-4224-86FF-B71C589FB4F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A1E0906A-0C18-48CD-887C-64C2984738B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1E0906A-0C18-48CD-887C-64C2984738B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1E0906A-0C18-48CD-887C-64C2984738B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1E0906A-0C18-48CD-887C-64C2984738B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1AE60B0B-851B-47DF-BECF-CB90D613FF7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1AE60B0B-851B-47DF-BECF-CB90D613FF7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1AE60B0B-851B-47DF-BECF-CB90D613FF7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1AE60B0B-851B-47DF-BECF-CB90D613FF7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9024FFD-475D-4224-86FF-B71C589FB4F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9024FFD-475D-4224-86FF-B71C589FB4F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9024FFD-475D-4224-86FF-B71C589FB4F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9024FFD-475D-4224-86FF-B71C589FB4F3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A1E0906A-0C18-48CD-887C-64C2984738B1} = {E4E4F374-CE57-4F75-8069-D26C0EDC64A1}
+		{E8D24288-B351-4C1D-BB54-3CCAF8EC7E73} = {E4E4F374-CE57-4F75-8069-D26C0EDC64A1}
+		{1AC0311C-1A16-4E61-A1AB-EAE960C4E54F} = {E4E4F374-CE57-4F75-8069-D26C0EDC64A1}
+		{1AE60B0B-851B-47DF-BECF-CB90D613FF7A} = {5D8D64AF-C269-4C12-880A-4D5D5C911DFF}
+		{F9024FFD-475D-4224-86FF-B71C589FB4F3} = {5D8D64AF-C269-4C12-880A-4D5D5C911DFF}
+	EndGlobalSection
+EndGlobal

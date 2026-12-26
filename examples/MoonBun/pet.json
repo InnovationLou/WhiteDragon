@@ -1,0 +1,145 @@
+{
+  "formatVersion": 1,
+  "name": "月芽兔",
+  "author": "InnovationLouke",
+  "description": "戴着薄荷色小披风的月兔，耳边藏着一颗星。",
+  "animations": {
+    "idle": {
+      "fps": 10,
+      "frames": [
+        "idle/0.png",
+        "idle/1.png",
+        "idle/2.png",
+        "idle/3.png",
+        "idle/4.png",
+        "idle/5.png"
+      ]
+    },
+    "runRight": {
+      "fps": 14,
+      "frames": [
+        "runRight/0.png",
+        "runRight/1.png",
+        "runRight/2.png",
+        "runRight/3.png",
+        "runRight/4.png",
+        "runRight/5.png",
+        "runRight/6.png",
+        "runRight/7.png"
+      ]
+    },
+    "jump": {
+      "fps": 5,
+      "frames": [
+        "jump/0.png",
+        "jump/1.png",
+        "jump/2.png",
+        "jump/3.png",
+        "jump/4.png"
+      ]
+    },
+    "love": {
+      "fps": 6,
+      "frames": [
+        "love/0.png",
+        "love/1.png",
+        "love/2.png",
+        "love/3.png",
+        "love/4.png",
+        "love/5.png"
+      ]
+    },
+    "wave": {
+      "fps": 5,
+      "frames": [
+        "wave/0.png",
+        "wave/1.png",
+        "wave/2.png",
+        "wave/3.png"
+      ]
+    },
+    "runLeft": {
+      "fps": 14,
+      "frames": [
+        "runLeft/0.png",
+        "runLeft/1.png",
+        "runLeft/2.png",
+        "runLeft/3.png",
+        "runLeft/4.png",
+        "runLeft/5.png",
+        "runLeft/6.png",
+        "runLeft/7.png"
+      ]
+    },
+    "think": {
+      "fps": 4,
+      "frames": [
+        "think/0.png",
+        "think/1.png",
+        "think/2.png",
+        "think/3.png",
+        "think/4.png",
+        "think/5.png"
+      ]
+    },
+    "bow": {
+      "fps": 7,
+      "frames": [
+        "bow/0.png",
+        "bow/1.png",
+        "bow/2.png",
+        "bow/3.png",
+        "bow/4.png",
+        "bow/5.png",
+        "bow/6.png",
+        "bow/7.png"
+      ]
+    },
+    "pat": {
+      "fps": 7,
+      "frames": [
+        "pat/0.png",
+        "pat/1.png",
+        "pat/2.png",
+        "pat/3.png",
+        "pat/4.png",
+        "pat/5.png"
+      ]
+    },
+    "look": {
+      "fps": 10,
+      "frames": [
+        "look/0.png",
+        "look/1.png",
+        "look/2.png",
+        "look/3.png"
+      ]
+    },
+    "lookRight": {
+      "fps": 10,
+      "frames": [
+        "lookRight/0.png",
+        "lookRight/1.png",
+        "lookRight/2.png",
+        "lookRight/3.png",
+        "lookRight/4.png",
+        "lookRight/5.png",
+        "lookRight/6.png",
+        "lookRight/7.png"
+      ]
+    },
+    "lookLeft": {
+      "fps": 10,
+      "frames": [
+        "lookLeft/0.png",
+        "lookLeft/1.png",
+        "lookLeft/2.png",
+        "lookLeft/3.png",
+        "lookLeft/4.png",
+        "lookLeft/5.png",
+        "lookLeft/6.png",
+        "lookLeft/7.png"
+      ]
+    }
+  }
+}

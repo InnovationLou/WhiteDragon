@@ -1,0 +1,24 @@
+name: Windows build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build and run regression suites
+        shell: pwsh
+        run: ./scripts/build.ps1
+      - name: Verify formatting
+        shell: pwsh
+        run: dotnet format whitespace WhiteDragon.sln --verify-no-changes --no-restore

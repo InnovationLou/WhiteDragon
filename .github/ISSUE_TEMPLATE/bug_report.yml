@@ -1,0 +1,48 @@
+name: 故障反馈
+description: 报告显示、交互、设置或角色导入问题。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这是公开表单。请遮住截图中的账号、聊天内容和本机路径。
+        如涉及安全漏洞，请先查阅仓库根目录的 SECURITY.md，避免公开复现细节。
+  - type: input
+    id: version
+    attributes:
+      label: 白龙娘版本
+      description: 填写发行版本号或自行编译时的提交编号。无法确认时可填「未知」。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows 和显示环境
+      description: 请附上 Windows 版本。若涉及位置或缩放，请补充显示器数量和各自的缩放比例。
+      placeholder: Windows 11，双屏，主屏 150%，副屏 100%
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现
+      description: 请从启动或导入角色开始，按顺序写出操作。可注明使用内置角色还是自定义角色。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如果有报错，请贴出已去除个人信息的报错原文，并说明出现频率。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 导入问题可附上图片格式、尺寸、帧数或脱敏后的清单片段。请仅上传有权分享的素材。

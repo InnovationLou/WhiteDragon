@@ -1,0 +1,22 @@
+name: 功能建议
+description: 描述希望改进的桌宠行为、角色制作流程或设置体验。
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你想用白龙娘完成什么？目前在哪一步遇到困难？
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: 希望发生什么
+      description: 描述你希望怎样触发这个功能，以及如何判断它已正常工作。
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 现有办法和限制
+      description: 可补充尝试过的设置、对桌面操作的影响，或需要兼容的角色格式。
