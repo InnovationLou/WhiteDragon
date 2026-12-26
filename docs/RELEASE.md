@@ -1,5 +1,7 @@
 # 发布一个 Windows 版本
 
+本页介绍 GitHub 便携版和 Inno Setup 安装版。商店版的身份、数据和登录启动方式见 [Microsoft Store 打包指南](MICROSOFT-STORE.md)。
+
 ## 验证下载文件
 
 在 [GitHub Releases](https://github.com/InnovationLou/WhiteDragon/releases) 下载安装版和 `.sha256` 文件，进入下载目录运行以下命令。请把版本号换成你下载的版本。验证便携版时改用 `$file = "$base.zip"`。

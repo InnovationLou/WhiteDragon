@@ -16,6 +16,10 @@
     <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(StoreBuild)' == 'true'">
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <DefineConstants>$(DefineConstants);STORE_BUILD</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\WhiteDragon.Studio\WhiteDragon.Studio.csproj" />
     <ProjectReference Include="..\WhiteDragon.Packs\WhiteDragon.Packs.csproj" />

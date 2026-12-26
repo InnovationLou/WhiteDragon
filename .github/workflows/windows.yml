@@ -22,3 +22,15 @@ jobs:
       - name: Verify formatting
         shell: pwsh
         run: dotnet format whitespace WhiteDragon.sln --verify-no-changes --no-restore
+      - name: Verify MSIX packaging with a local test identity
+        shell: pwsh
+        run: ./scripts/store.ps1 -Preview
+      - name: Test MSIX install, activation and uninstall on the disposable runner
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        shell: powershell
+        env:
+          WD_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: |
+          $preview = @(Get-ChildItem -Path 'artifacts/preview/*-PREVIEW.msix' -File)
+          if ($preview.Count -ne 1) { throw 'Expected one preview package.' }
+          ./tests/Store.Smoke.ps1 -Package $preview[0].FullName

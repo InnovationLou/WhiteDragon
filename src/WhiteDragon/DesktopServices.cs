@@ -2,7 +2,9 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
+#if !STORE_BUILD
 using Microsoft.Win32;
+#endif
 
 namespace WhiteDragon;
 
@@ -57,6 +59,13 @@ internal static class DesktopServices
         }
         return true;
     }
+#if STORE_BUILD
+    public static bool Startup
+    {
+        get => StoreStartup.Enabled;
+        set => StoreStartup.Enabled = value;
+    }
+#else
     const string RegistryPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
     const string ValueName = "WhiteDragon";
     static string Command => "\"" + Environment.ProcessPath + "\"";
@@ -80,4 +89,5 @@ internal static class DesktopServices
                 key.DeleteValue(ValueName, false);
         }
     }
+#endif
 }
