@@ -43,12 +43,17 @@ try {
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing installed file $path" }
     }
     if ((Get-ItemPropertyValue -LiteralPath $entry -Name DisplayName) -ne $name) { throw 'Incorrect uninstall entry.' }
-    $shell = New-Object -ComObject WScript.Shell
+    # Resolve the original Unicode shortcut through Explorer. Legacy WSH
+    # CreateShortcut can open a new, empty link on a non-Chinese code page.
+    $shell = New-Object -ComObject Shell.Application
     foreach ($path in $links.Keys) {
         if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing shortcut $path" }
-        $link = $shell.CreateShortcut($path)
-        if ($link.TargetPath -ne $exe -or $link.Arguments -ne $links[$path] -or $link.WorkingDirectory -ne $dir) {
-            throw "Incorrect shortcut $path"
+        $item = $shell.NameSpace((Split-Path -Parent $path)).ParseName((Split-Path -Leaf $path))
+        if (!$item.IsLink) { throw "Invalid link $path" }
+        $link = $item.GetLink
+        $cwd = [Environment]::ExpandEnvironmentVariables([string]$link.WorkingDirectory).TrimEnd('\')
+        if ($link.Path -ne $exe -or [string]$link.Arguments -ne $links[$path] -or $cwd -ne $dir) {
+            throw "Incorrect shortcut $path -> [$($link.Path)] [$($link.Arguments)] [$cwd], expected [$exe] [$($links[$path])] [$dir]"
         }
     }
 } finally {
